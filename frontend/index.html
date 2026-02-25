@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar Scanner - Lunchfoto Suikeranalyse</title>
+    <style>
+        :root {
+            --primary: #e85d26;
+            --primary-light: #ff8a5c;
+            --primary-dark: #c04415;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #666;
+            --border: #e0e0e0;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --sugar-bg: #fff3e0;
+            --sugar-border: #ffcc80;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        header {
+            text-align: center;
+            padding: 24px 0 16px;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        header p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* Upload area */
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--card);
+            margin-bottom: 16px;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--primary);
+            background: #fff5f0;
+        }
+        .upload-area .icon { font-size: 3rem; margin-bottom: 8px; }
+        .upload-area p { color: var(--text-light); }
+        .upload-area .btn-row { margin-top: 16px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+        .preview-container {
+            display: none;
+            margin-bottom: 16px;
+        }
+        .preview-container img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .preview-container .preview-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        .btn-secondary:hover { background: #fff5f0; }
+        .btn-sm { padding: 6px 14px; font-size: 0.85rem; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #c0392b; }
+
+        /* Hint input */
+        .hint-section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+        .hint-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .hint-section input, .hint-section select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        .hint-section input:focus, .hint-section select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .hint-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .spinner {
+            width: 48px; height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Results */
+        .results { display: none; }
+
+        .sugar-card {
+            background: var(--sugar-bg);
+            border: 2px solid var(--sugar-border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .sugar-card .sugar-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+        .sugar-card .sugar-range {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+        .sugar-card .sugar-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        .sugar-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .sugar-sub {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .sugar-sub .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .sugar-sub .label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .sugar-sub .range {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Confidence bar */
+        .confidence-bar {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .confidence-bar .bar {
+            flex: 1;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .confidence-bar .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+        .confidence-bar .label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        /* Sources card */
+        .sources-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .sources-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        .source-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .source-item:last-child { border-bottom: none; }
+        .source-item .name { font-size: 0.9rem; }
+        .source-item .amount {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+        }
+        .source-type-badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        .badge-added { background: #ffebee; color: var(--danger); }
+        .badge-natural { background: #e8f5e9; color: #2e7d32; }
+        .badge-mix { background: #fff8e1; color: #f57f17; }
+
+        /* Items list */
+        .items-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .items-card h3 { font-size: 0.95rem; margin-bottom: 10px; }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto auto;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.88rem;
+        }
+        .item-row:last-child { border-bottom: none; }
+        .item-name {
+            display: flex;
+            flex-direction: column;
+        }
+        .item-name .sub {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .item-grams { color: var(--text-light); text-align: right; }
+        .item-sugar { font-weight: 600; color: var(--primary-dark); text-align: right; }
+        .item-confidence {
+            width: 40px; height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .item-confidence .fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* Nutrition summary */
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .nutrition-cell {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+        .nutrition-cell .value { font-size: 1.1rem; font-weight: 700; }
+        .nutrition-cell .label { font-size: 0.75rem; color: var(--text-light); }
+
+        /* Warnings / assumptions */
+        .info-card {
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        .info-card h3 { font-size: 0.9rem; margin-bottom: 8px; }
+        .info-card ul { padding-left: 18px; }
+        .info-card li { margin-bottom: 4px; color: var(--text-light); }
+
+        /* Disclaimer */
+        .disclaimer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            margin-top: 16px;
+        }
+
+        /* Error */
+        .error-msg {
+            display: none;
+            background: #ffebee;
+            color: var(--danger);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        /* Correction mode */
+        .correction-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: #fafafa;
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+        .correction-item input[type="number"] {
+            width: 70px;
+            padding: 4px 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        .correction-item .name { flex: 1; font-size: 0.9rem; }
+        .correction-item .remove-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .correction-panel {
+            display: none;
+            background: var(--card);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .correction-panel h3 { margin-bottom: 10px; }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .hint-row { grid-template-columns: 1fr; }
+            .nutrition-grid { grid-template-columns: repeat(2, 1fr); }
+            .sugar-card .sugar-value { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>&#127853; Sugar Scanner</h1>
+            <p>Upload een foto van je lunch en ontdek hoeveel suiker erin zit</p>
+        </header>
+
+        <!-- Upload -->
+        <div class="upload-area" id="uploadArea">
+            <div class="icon">&#128247;</div>
+            <p><strong>Sleep een foto hierheen</strong></p>
+            <p>of</p>
+            <div class="btn-row">
+                <label class="btn btn-primary" for="fileInput">&#128193; Kies bestand</label>
+                <button class="btn btn-secondary" id="cameraBtn">&#128248; Camera</button>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-container" id="previewContainer">
+            <img id="previewImage" alt="Preview">
+            <div class="preview-actions">
+                <button class="btn btn-secondary btn-sm" id="changeImageBtn">&#128260; Andere foto</button>
+                <button class="btn btn-primary" id="analyzeBtn">&#128270; Analyseer</button>
+            </div>
+        </div>
+
+        <!-- Hint -->
+        <div class="hint-section" id="hintSection" style="display:none;">
+            <label>Optioneel: help ons beter schatten</label>
+            <div class="hint-row">
+                <input type="text" id="hintInput" placeholder="bv. boterham met hagelslag">
+                <select id="portionSelect">
+                    <option value="medium">&#127857; Medium</option>
+                    <option value="klein">&#127856; Klein</option>
+                    <option value="groot">&#127858; Groot</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div class="error-msg" id="errorMsg"></div>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p><strong>Bezig met analyseren...</strong></p>
+            <p style="color: var(--text-light); font-size: 0.85rem;">We herkennen ingredi&euml;nten en berekenen suikerwaarden</p>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results">
+            <!-- Sugar card -->
+            <div class="sugar-card" id="sugarCard">
+                <div class="sugar-label">Totale suikers</div>
+                <div class="sugar-value" id="totalSugars">--</div>
+                <div class="sugar-range" id="sugarsRange"></div>
+                <div class="sugar-row">
+                    <div class="sugar-sub">
+                        <div class="value" id="addedSugars" style="color: var(--danger);">--</div>
+                        <div class="label">Toegevoegde suiker</div>
+                        <div class="range" id="addedRange"></div>
+                    </div>
+                    <div class="sugar-sub">
+                        <div class="value" id="naturalSugars" style="color: var(--success);">--</div>
+                        <div class="label">Natuurlijke suiker</div>
+                        <div class="range" id="naturalRange"></div>
+                    </div>
+                </div>
+                <div class="confidence-bar" style="margin-top: 16px;">
+                    <span class="label">Zekerheid:</span>
+                    <div class="bar"><div class="bar-fill" id="confidenceBar"></div></div>
+                    <span class="label" id="confidenceLabel"></span>
+                </div>
+            </div>
+
+            <!-- Sugar sources -->
+            <div class="sources-card" id="sourcesCard">
+                <h3>&#127849; Waar komt de suiker vandaan?</h3>
+                <div id="sourcesList"></div>
+            </div>
+
+            <!-- Nutrition grid -->
+            <div class="nutrition-grid" id="nutritionGrid"></div>
+
+            <!-- Items list -->
+            <div class="items-card">
+                <h3>&#128269; Herkende ingredi&euml;nten</h3>
+                <div id="itemsList"></div>
+            </div>
+
+            <!-- Correction panel -->
+            <div class="correction-panel" id="correctionPanel">
+                <h3>&#9999;&#65039; Pas ingredi&euml;nten aan</h3>
+                <div id="correctionList"></div>
+                <div style="margin-top: 12px; display: flex; gap: 8px;">
+                    <button class="btn btn-primary btn-sm" id="recalcBtn">Herbereken</button>
+                    <button class="btn btn-secondary btn-sm" id="cancelCorrBtn">Annuleer</button>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <button class="btn btn-secondary btn-sm" id="correctBtn">&#9999;&#65039; Corrigeer</button>
+                <button class="btn btn-secondary btn-sm" id="newScanBtn">&#128247; Nieuwe scan</button>
+            </div>
+
+            <!-- Assumptions / warnings -->
+            <div class="info-card" id="infoCard">
+                <h3>&#128161; Aannames & waarschuwingen</h3>
+                <ul id="assumptionsList"></ul>
+            </div>
+
+            <!-- Added sugar reliability -->
+            <div class="info-card" id="reliabilityCard">
+                <h3>&#127919; Betrouwbaarheid toegevoegde suikerschatting</h3>
+                <p id="reliabilityText"></p>
+            </div>
+
+            <div class="disclaimer" id="disclaimer"></div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        // State
+        let selectedFile = null;
+        let lastResult = null;
+
+        // Elements
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const cameraInput = document.getElementById('cameraInput');
+        const cameraBtn = document.getElementById('cameraBtn');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const hintSection = document.getElementById('hintSection');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const changeImageBtn = document.getElementById('changeImageBtn');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const errorMsg = document.getElementById('errorMsg');
+        const correctBtn = document.getElementById('correctBtn');
+        const correctionPanel = document.getElementById('correctionPanel');
+        const cancelCorrBtn = document.getElementById('cancelCorrBtn');
+        const recalcBtn = document.getElementById('recalcBtn');
+        const newScanBtn = document.getElementById('newScanBtn');
+
+        // File selection
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+        cameraInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+        cameraBtn.addEventListener('click', () => cameraInput.click());
+        uploadArea.addEventListener('click', (e) => {
+            if (e.target === uploadArea || e.target.closest('.icon') || e.target.closest('p')) {
+                fileInput.click();
+            }
+        });
+
+        // Drag & drop
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showError('Selecteer een geldig afbeeldingsbestand (JPEG, PNG, WEBP)');
+                return;
+            }
+            selectedFile = file;
+            const url = URL.createObjectURL(file);
+            previewImage.src = url;
+            uploadArea.style.display = 'none';
+            previewContainer.style.display = 'block';
+            hintSection.style.display = 'block';
+            results.style.display = 'none';
+            hideError();
+        }
+
+        changeImageBtn.addEventListener('click', resetToUpload);
+        newScanBtn.addEventListener('click', resetToUpload);
+
+        function resetToUpload() {
+            selectedFile = null;
+            lastResult = null;
+            fileInput.value = '';
+            cameraInput.value = '';
+            uploadArea.style.display = 'block';
+            previewContainer.style.display = 'none';
+            hintSection.style.display = 'none';
+            results.style.display = 'none';
+            loading.style.display = 'none';
+            correctionPanel.style.display = 'none';
+            hideError();
+        }
+
+        // Analyze
+        analyzeBtn.addEventListener('click', analyze);
+
+        async function analyze() {
+            if (!selectedFile) return;
+
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            analyzeBtn.disabled = true;
+            hideError();
+
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+            const hint = document.getElementById('hintInput').value.trim();
+            const portion = document.getElementById('portionSelect').value;
+            if (hint) formData.append('hint', hint);
+            formData.append('portion_size', portion);
+
+            try {
+                const resp = await fetch('/api/analyze', { method: 'POST', body: formData });
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    throw new Error(err.detail || `Server fout (${resp.status})`);
+                }
+                const data = await resp.json();
+                lastResult = data;
+                renderResults(data);
+            } catch (e) {
+                showError(e.message || 'Er ging iets mis. Probeer het opnieuw.');
+            } finally {
+                loading.style.display = 'none';
+                analyzeBtn.disabled = false;
+            }
+        }
+
+        // Render results
+        function renderResults(data) {
+            results.style.display = 'block';
+            const t = data.nutrition_total;
+            const e = data.explanation;
+
+            // Sugar card
+            document.getElementById('totalSugars').textContent = t.sugars_g.toFixed(1) + 'g';
+            document.getElementById('sugarsRange').textContent =
+                `Range: ${t.sugars_range_g[0].toFixed(1)}–${t.sugars_range_g[1].toFixed(1)}g`;
+
+            document.getElementById('addedSugars').textContent = t.added_sugars_g.toFixed(1) + 'g';
+            document.getElementById('addedRange').textContent =
+                `${t.added_sugars_range_g[0].toFixed(1)}–${t.added_sugars_range_g[1].toFixed(1)}g`;
+
+            const natural = Math.max(0, t.sugars_g - t.added_sugars_g);
+            const natLow = Math.max(0, t.sugars_range_g[0] - t.added_sugars_range_g[1]);
+            const natHigh = Math.max(0, t.sugars_range_g[1] - t.added_sugars_range_g[0]);
+            document.getElementById('naturalSugars').textContent = natural.toFixed(1) + 'g';
+            document.getElementById('naturalRange').textContent = `${natLow.toFixed(1)}–${natHigh.toFixed(1)}g`;
+
+            // Confidence
+            const conf = data.confidence_overall;
+            const bar = document.getElementById('confidenceBar');
+            bar.style.width = (conf * 100) + '%';
+            bar.style.background = conf > 0.7 ? 'var(--success)' : conf > 0.4 ? 'var(--warning)' : 'var(--danger)';
+            document.getElementById('confidenceLabel').textContent =
+                conf > 0.7 ? 'Hoog' : conf > 0.4 ? 'Matig' : 'Laag';
+
+            // Sources
+            const sourcesList = document.getElementById('sourcesList');
+            sourcesList.innerHTML = '';
+            if (e.main_sugar_sources && e.main_sugar_sources.length) {
+                e.main_sugar_sources.forEach(s => {
+                    const badgeClass = s.type === 'toegevoegd' ? 'badge-added' :
+                        s.type === 'natuurlijk' ? 'badge-natural' : 'badge-mix';
+                    const badgeText = s.type === 'toegevoegd' ? 'toegevoegd' :
+                        s.type === 'natuurlijk' ? 'natuurlijk' : 'mix';
+                    sourcesList.innerHTML += `
+                        <div class="source-item">
+                            <span class="name">${esc(s.item)}
+                                <span class="source-type-badge ${badgeClass}">${badgeText}</span>
+                            </span>
+                            <span class="amount">${s.sugars_g.toFixed(1)}g</span>
+                        </div>`;
+                });
+            } else {
+                sourcesList.innerHTML = '<p style="color:var(--text-light);font-size:0.85rem;">Geen significante suikerbronnen gevonden</p>';
+            }
+
+            // Nutrition grid
+            const grid = document.getElementById('nutritionGrid');
+            grid.innerHTML = [
+                { v: t.kcal, l: 'kcal' },
+                { v: t.carbs_g + 'g', l: 'Koolhydraten' },
+                { v: t.protein_g + 'g', l: 'Eiwit' },
+                { v: t.fat_g + 'g', l: 'Vet' },
+                { v: t.fiber_g + 'g', l: 'Vezels' },
+                { v: t.salt_g + 'g', l: 'Zout' },
+            ].map(n => `
+                <div class="nutrition-cell">
+                    <div class="value">${n.v}</div>
+                    <div class="label">${n.l}</div>
+                </div>`).join('');
+
+            // Items
+            const itemsList = document.getElementById('itemsList');
+            itemsList.innerHTML = '';
+            data.detected_items.forEach(item => {
+                const conf = item.confidence || 0;
+                const confColor = conf > 0.7 ? 'var(--success)' : conf > 0.4 ? 'var(--warning)' : 'var(--danger)';
+                const sub = [];
+                if (item.db_match) sub.push(item.db_source);
+                if (item.match_quality === 'generic') sub.push('generiek');
+                if (item.sugar_note) sub.push(item.sugar_note);
+
+                itemsList.innerHTML += `
+                    <div class="item-row">
+                        <div class="item-name">
+                            <span>${esc(item.name)}</span>
+                            ${sub.length ? `<span class="sub">${esc(sub.join(' · '))}</span>` : ''}
+                        </div>
+                        <div class="item-grams">${item.estimated_grams || '?'}g</div>
+                        <div class="item-sugar">${(item.nutrition?.sugars_g || 0).toFixed(1)}g</div>
+                        <div class="item-confidence">
+                            <div class="fill" style="width:${conf*100}%;background:${confColor}"></div>
+                        </div>
+                    </div>`;
+            });
+
+            // Assumptions
+            const aList = document.getElementById('assumptionsList');
+            aList.innerHTML = '';
+            const allNotes = [
+                ...(e.assumptions || []),
+                ...(e.warnings || []),
+            ];
+            if (allNotes.length) {
+                allNotes.forEach(a => { aList.innerHTML += `<li>${esc(a)}</li>`; });
+                document.getElementById('infoCard').style.display = 'block';
+            } else {
+                document.getElementById('infoCard').style.display = 'none';
+            }
+
+            // Reliability
+            const rel = e.added_sugar_reliability || 'onzeker';
+            const relMap = {
+                'redelijk_betrouwbaar': 'De schatting van toegevoegde suikers is redelijk betrouwbaar. De meeste ingredi\u00ebnten zijn gevonden in onze database.',
+                'matig_betrouwbaar': 'De schatting van toegevoegde suikers is matig betrouwbaar. Sommige items gebruiken generieke waarden.',
+                'onzeker': 'De schatting van toegevoegde suikers is onzeker. Meerdere items zijn niet exact in de database gevonden. Gebruik deze waarde als grove indicatie.',
+            };
+            document.getElementById('reliabilityText').textContent = relMap[rel] || relMap['onzeker'];
+
+            // Disclaimer
+            document.getElementById('disclaimer').textContent = data.disclaimer || '';
+        }
+
+        // Correction flow
+        correctBtn.addEventListener('click', () => {
+            if (!lastResult) return;
+            correctionPanel.style.display = 'block';
+            const list = document.getElementById('correctionList');
+            list.innerHTML = '';
+            lastResult.detected_items.forEach((item, i) => {
+                list.innerHTML += `
+                    <div class="correction-item" data-idx="${i}">
+                        <span class="name">${esc(item.name)}</span>
+                        <input type="number" value="${item.estimated_grams || 0}" min="0" max="2000"
+                            data-field="grams" title="Gram">
+                        <span style="font-size:0.8rem;color:var(--text-light)">g</span>
+                        <button class="remove-btn" data-idx="${i}" title="Verwijder">&times;</button>
+                    </div>`;
+            });
+
+            list.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', () => btn.closest('.correction-item').remove());
+            });
+        });
+
+        cancelCorrBtn.addEventListener('click', () => { correctionPanel.style.display = 'none'; });
+
+        recalcBtn.addEventListener('click', async () => {
+            const items = [];
+            document.querySelectorAll('.correction-item').forEach(el => {
+                const idx = parseInt(el.dataset.idx);
+                const orig = lastResult.detected_items[idx];
+                if (!orig) return;
+                const grams = parseInt(el.querySelector('input').value) || 0;
+                items.push({
+                    name: orig.name,
+                    estimated_grams: grams,
+                    grams_range: [Math.round(grams * 0.8), Math.round(grams * 1.2)],
+                    category: orig.category,
+                });
+            });
+
+            loading.style.display = 'block';
+            correctionPanel.style.display = 'none';
+            results.style.display = 'none';
+
+            try {
+                const resp = await fetch('/api/correct', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items, add_items: [] }),
+                });
+                if (!resp.ok) throw new Error('Herberekening mislukt');
+                const data = await resp.json();
+                lastResult = data;
+                renderResults(data);
+            } catch (e) {
+                showError(e.message);
+                results.style.display = 'block';
+            } finally {
+                loading.style.display = 'none';
+            }
+        });
+
+        // Helpers
+        function showError(msg) { errorMsg.textContent = msg; errorMsg.style.display = 'block'; }
+        function hideError() { errorMsg.style.display = 'none'; }
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = s || '';
+            return d.innerHTML;
+        }
+    })();
+    </script>
+</body>
+</html>

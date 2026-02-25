@@ -1,0 +1,472 @@
+{
+  "_meta": {
+    "description": "MVP Voedingsdatabase - combinatie van NEVO (NL), USDA en Open Food Facts data",
+    "version": "1.0-mvp",
+    "sources": ["NEVO 2023", "USDA FoodData Central", "Open Food Facts"],
+    "units": "per 100g tenzij anders vermeld"
+  },
+  "items": {
+    "witbrood": {
+      "names": ["witbrood", "wit brood", "white bread", "boterham wit", "brood wit", "toast"],
+      "category": "brood",
+      "per_100g": { "kcal": 265, "carbs_g": 49, "sugars_g": 5, "added_sugars_g": 3, "protein_g": 9, "fat_g": 3.2, "fiber_g": 2.7, "salt_g": 1.1 },
+      "typical_portion_g": 35,
+      "portion_range_g": [30, 45],
+      "source": "NEVO",
+      "sugar_note": "Minimale toegevoegde suiker in deeg"
+    },
+    "volkorenbrood": {
+      "names": ["volkorenbrood", "volkoren brood", "whole wheat bread", "bruin brood", "tarwebrood"],
+      "category": "brood",
+      "per_100g": { "kcal": 250, "carbs_g": 42, "sugars_g": 4, "added_sugars_g": 2, "protein_g": 11, "fat_g": 3.5, "fiber_g": 6.8, "salt_g": 1.0 },
+      "typical_portion_g": 35,
+      "portion_range_g": [30, 45],
+      "source": "NEVO"
+    },
+    "roggebrood": {
+      "names": ["roggebrood", "fries roggebrood", "pumpernickel"],
+      "category": "brood",
+      "per_100g": { "kcal": 220, "carbs_g": 45, "sugars_g": 3, "added_sugars_g": 1, "protein_g": 7, "fat_g": 1.2, "fiber_g": 6, "salt_g": 0.9 },
+      "typical_portion_g": 25,
+      "portion_range_g": [20, 35],
+      "source": "NEVO"
+    },
+    "kaas_jong": {
+      "names": ["jonge kaas", "jong belegen kaas", "gouda jong", "kaas", "cheese", "plakje kaas"],
+      "category": "zuivel",
+      "per_100g": { "kcal": 356, "carbs_g": 0, "sugars_g": 0, "added_sugars_g": 0, "protein_g": 25, "fat_g": 28, "fiber_g": 0, "salt_g": 1.8 },
+      "typical_portion_g": 20,
+      "portion_range_g": [15, 30],
+      "source": "NEVO",
+      "sugar_note": "Geen suiker"
+    },
+    "kaas_oud": {
+      "names": ["oude kaas", "belegen kaas", "gouda oud"],
+      "category": "zuivel",
+      "per_100g": { "kcal": 403, "carbs_g": 0, "sugars_g": 0, "added_sugars_g": 0, "protein_g": 29, "fat_g": 32, "fiber_g": 0, "salt_g": 2.5 },
+      "typical_portion_g": 20,
+      "portion_range_g": [15, 30],
+      "source": "NEVO"
+    },
+    "boter": {
+      "names": ["boter", "roomboter", "butter"],
+      "category": "vet",
+      "per_100g": { "kcal": 717, "carbs_g": 0.1, "sugars_g": 0.1, "added_sugars_g": 0, "protein_g": 0.9, "fat_g": 81, "fiber_g": 0, "salt_g": 0.01 },
+      "typical_portion_g": 8,
+      "portion_range_g": [5, 15],
+      "source": "NEVO"
+    },
+    "margarine": {
+      "names": ["margarine", "halvarine", "smeersel", "becel", "blue band"],
+      "category": "vet",
+      "per_100g": { "kcal": 360, "carbs_g": 0.5, "sugars_g": 0.3, "added_sugars_g": 0, "protein_g": 0.3, "fat_g": 40, "fiber_g": 0, "salt_g": 0.9 },
+      "typical_portion_g": 8,
+      "portion_range_g": [5, 15],
+      "source": "NEVO"
+    },
+    "hagelslag_melk": {
+      "names": ["hagelslag", "chocoladehagelslag", "melkchocolade hagelslag", "chocolate sprinkles"],
+      "category": "zoet_beleg",
+      "per_100g": { "kcal": 470, "carbs_g": 72, "sugars_g": 58, "added_sugars_g": 56, "protein_g": 5, "fat_g": 18, "fiber_g": 3, "salt_g": 0.1 },
+      "typical_portion_g": 15,
+      "portion_range_g": [8, 25],
+      "source": "NEVO + Open Food Facts",
+      "sugar_note": "Hoog in toegevoegde suiker - hoofdbron suiker bij Nederlands ontbijt"
+    },
+    "hagelslag_puur": {
+      "names": ["pure hagelslag", "puur hagelslag", "dark chocolate sprinkles"],
+      "category": "zoet_beleg",
+      "per_100g": { "kcal": 490, "carbs_g": 64, "sugars_g": 48, "added_sugars_g": 46, "protein_g": 7, "fat_g": 24, "fiber_g": 7, "salt_g": 0.02 },
+      "typical_portion_g": 15,
+      "portion_range_g": [8, 25],
+      "source": "NEVO"
+    },
+    "jam_aardbei": {
+      "names": ["jam", "aardbeienjam", "confituur", "strawberry jam", "fruitjam"],
+      "category": "zoet_beleg",
+      "per_100g": { "kcal": 250, "carbs_g": 62, "sugars_g": 60, "added_sugars_g": 45, "protein_g": 0.4, "fat_g": 0.1, "fiber_g": 0.7, "salt_g": 0.03 },
+      "typical_portion_g": 15,
+      "portion_range_g": [10, 25],
+      "source": "NEVO",
+      "sugar_note": "Zeer hoog in toegevoegde suiker"
+    },
+    "pindakaas": {
+      "names": ["pindakaas", "peanut butter", "pinda kaas"],
+      "category": "hartig_beleg",
+      "per_100g": { "kcal": 598, "carbs_g": 14, "sugars_g": 6, "added_sugars_g": 3, "protein_g": 25, "fat_g": 50, "fiber_g": 6, "salt_g": 0.8 },
+      "typical_portion_g": 15,
+      "portion_range_g": [10, 25],
+      "source": "NEVO",
+      "sugar_note": "Lage suiker (sommige merken hebben meer toegevoegde suiker)"
+    },
+    "stroop": {
+      "names": ["stroop", "appelstroop", "schenkstroop", "syrup"],
+      "category": "zoet_beleg",
+      "per_100g": { "kcal": 300, "carbs_g": 74, "sugars_g": 70, "added_sugars_g": 70, "protein_g": 0.4, "fat_g": 0.2, "fiber_g": 0, "salt_g": 0.1 },
+      "typical_portion_g": 15,
+      "portion_range_g": [10, 25],
+      "source": "NEVO",
+      "sugar_note": "Vrijwel 100% toegevoegde suiker"
+    },
+    "ontbijtkoek": {
+      "names": ["ontbijtkoek", "peperkoek", "gingerbread", "kruidkoek"],
+      "category": "koek",
+      "per_100g": { "kcal": 325, "carbs_g": 71, "sugars_g": 38, "added_sugars_g": 35, "protein_g": 3.5, "fat_g": 2.5, "fiber_g": 1.5, "salt_g": 0.6 },
+      "typical_portion_g": 30,
+      "portion_range_g": [20, 45],
+      "source": "NEVO",
+      "sugar_note": "Hoog in toegevoegde suiker (stroop/honing)"
+    },
+    "yoghurt_natuur": {
+      "names": ["yoghurt", "natuuryoghurt", "plain yogurt", "volle yoghurt"],
+      "category": "zuivel",
+      "per_100g": { "kcal": 61, "carbs_g": 4.7, "sugars_g": 4.7, "added_sugars_g": 0, "protein_g": 3.5, "fat_g": 3, "fiber_g": 0, "salt_g": 0.1 },
+      "typical_portion_g": 150,
+      "portion_range_g": [100, 250],
+      "source": "NEVO",
+      "sugar_note": "Alleen lactose (natuurlijke suiker)"
+    },
+    "yoghurt_fruit": {
+      "names": ["vruchtenyoghurt", "fruityoghurt", "fruit yogurt", "aardbeienyoghurt", "yoghurt met fruit"],
+      "category": "zuivel",
+      "per_100g": { "kcal": 89, "carbs_g": 14, "sugars_g": 13, "added_sugars_g": 8, "protein_g": 3.2, "fat_g": 2, "fiber_g": 0.2, "salt_g": 0.1 },
+      "typical_portion_g": 150,
+      "portion_range_g": [100, 250],
+      "source": "NEVO",
+      "sugar_note": "Significant deel toegevoegde suiker naast lactose"
+    },
+    "kwark_natuur": {
+      "names": ["kwark", "naturel kwark", "magere kwark", "quark"],
+      "category": "zuivel",
+      "per_100g": { "kcal": 54, "carbs_g": 4, "sugars_g": 4, "added_sugars_g": 0, "protein_g": 8.8, "fat_g": 0.2, "fiber_g": 0, "salt_g": 0.1 },
+      "typical_portion_g": 150,
+      "portion_range_g": [100, 250],
+      "source": "NEVO"
+    },
+    "granola": {
+      "names": ["granola", "muesli krokant", "crunchy muesli", "cruesli"],
+      "category": "ontbijtgranen",
+      "per_100g": { "kcal": 450, "carbs_g": 60, "sugars_g": 22, "added_sugars_g": 18, "protein_g": 10, "fat_g": 18, "fiber_g": 6, "salt_g": 0.2 },
+      "typical_portion_g": 45,
+      "portion_range_g": [30, 70],
+      "source": "Open Food Facts",
+      "sugar_note": "Verborgen suikerbron - honing/siroop in coating"
+    },
+    "muesli": {
+      "names": ["muesli", "havermuesli", "oat muesli"],
+      "category": "ontbijtgranen",
+      "per_100g": { "kcal": 370, "carbs_g": 62, "sugars_g": 15, "added_sugars_g": 8, "protein_g": 10, "fat_g": 8, "fiber_g": 8, "salt_g": 0.05 },
+      "typical_portion_g": 45,
+      "portion_range_g": [30, 70],
+      "source": "NEVO"
+    },
+    "appel": {
+      "names": ["appel", "apple", "elstar", "granny smith", "jonagold"],
+      "category": "fruit",
+      "per_100g": { "kcal": 52, "carbs_g": 14, "sugars_g": 10, "added_sugars_g": 0, "protein_g": 0.3, "fat_g": 0.2, "fiber_g": 2.4, "salt_g": 0 },
+      "typical_portion_g": 180,
+      "portion_range_g": [130, 220],
+      "source": "NEVO",
+      "sugar_note": "Alleen natuurlijke suiker (fructose/glucose)"
+    },
+    "banaan": {
+      "names": ["banaan", "banana"],
+      "category": "fruit",
+      "per_100g": { "kcal": 89, "carbs_g": 23, "sugars_g": 12, "added_sugars_g": 0, "protein_g": 1.1, "fat_g": 0.3, "fiber_g": 2.6, "salt_g": 0 },
+      "typical_portion_g": 120,
+      "portion_range_g": [80, 160],
+      "source": "NEVO"
+    },
+    "sinaasappel": {
+      "names": ["sinaasappel", "orange", "sinasappel"],
+      "category": "fruit",
+      "per_100g": { "kcal": 47, "carbs_g": 12, "sugars_g": 9, "added_sugars_g": 0, "protein_g": 0.9, "fat_g": 0.1, "fiber_g": 2.4, "salt_g": 0 },
+      "typical_portion_g": 170,
+      "portion_range_g": [130, 220],
+      "source": "NEVO"
+    },
+    "sinaasappelsap": {
+      "names": ["sinaasappelsap", "jus d'orange", "orange juice", "sap"],
+      "category": "dranken",
+      "per_100g": { "kcal": 45, "carbs_g": 10, "sugars_g": 9, "added_sugars_g": 0, "protein_g": 0.7, "fat_g": 0.2, "fiber_g": 0.2, "salt_g": 0 },
+      "typical_portion_g": 200,
+      "portion_range_g": [150, 330],
+      "source": "NEVO",
+      "sugar_note": "Hoge suiker door concentratie, al is het 'natuurlijk'"
+    },
+    "cola": {
+      "names": ["cola", "coca cola", "pepsi"],
+      "category": "dranken",
+      "per_100g": { "kcal": 42, "carbs_g": 11, "sugars_g": 11, "added_sugars_g": 11, "protein_g": 0, "fat_g": 0, "fiber_g": 0, "salt_g": 0 },
+      "typical_portion_g": 330,
+      "portion_range_g": [200, 500],
+      "source": "Open Food Facts",
+      "sugar_note": "100% toegevoegde suiker"
+    },
+    "fris_sprite": {
+      "names": ["sprite", "7up", "limonade", "lemon soda"],
+      "category": "dranken",
+      "per_100g": { "kcal": 39, "carbs_g": 10, "sugars_g": 10, "added_sugars_g": 10, "protein_g": 0, "fat_g": 0, "fiber_g": 0, "salt_g": 0 },
+      "typical_portion_g": 330,
+      "portion_range_g": [200, 500],
+      "source": "Open Food Facts"
+    },
+    "water": {
+      "names": ["water", "mineraalwater", "kraanwater"],
+      "category": "dranken",
+      "per_100g": { "kcal": 0, "carbs_g": 0, "sugars_g": 0, "added_sugars_g": 0, "protein_g": 0, "fat_g": 0, "fiber_g": 0, "salt_g": 0 },
+      "typical_portion_g": 250,
+      "portion_range_g": [200, 500],
+      "source": "NEVO"
+    },
+    "koffie_zwart": {
+      "names": ["koffie", "zwarte koffie", "black coffee", "espresso"],
+      "category": "dranken",
+      "per_100g": { "kcal": 2, "carbs_g": 0.3, "sugars_g": 0, "added_sugars_g": 0, "protein_g": 0.3, "fat_g": 0, "fiber_g": 0, "salt_g": 0 },
+      "typical_portion_g": 150,
+      "portion_range_g": [30, 250],
+      "source": "NEVO"
+    },
+    "thee": {
+      "names": ["thee", "tea", "groene thee", "zwarte thee"],
+      "category": "dranken",
+      "per_100g": { "kcal": 1, "carbs_g": 0.3, "sugars_g": 0, "added_sugars_g": 0, "protein_g": 0, "fat_g": 0, "fiber_g": 0, "salt_g": 0 },
+      "typical_portion_g": 200,
+      "portion_range_g": [150, 300],
+      "source": "NEVO"
+    },
+    "melk_vol": {
+      "names": ["melk", "volle melk", "whole milk", "milk"],
+      "category": "zuivel",
+      "per_100g": { "kcal": 64, "carbs_g": 4.7, "sugars_g": 4.7, "added_sugars_g": 0, "protein_g": 3.3, "fat_g": 3.5, "fiber_g": 0, "salt_g": 0.1 },
+      "typical_portion_g": 200,
+      "portion_range_g": [100, 300],
+      "source": "NEVO",
+      "sugar_note": "Alleen lactose"
+    },
+    "melk_halfvol": {
+      "names": ["halfvolle melk", "semi-skimmed milk"],
+      "category": "zuivel",
+      "per_100g": { "kcal": 47, "carbs_g": 4.8, "sugars_g": 4.8, "added_sugars_g": 0, "protein_g": 3.4, "fat_g": 1.5, "fiber_g": 0, "salt_g": 0.1 },
+      "typical_portion_g": 200,
+      "portion_range_g": [100, 300],
+      "source": "NEVO"
+    },
+    "ei_gekookt": {
+      "names": ["ei", "gekookt ei", "boiled egg", "egg"],
+      "category": "eiwit",
+      "per_100g": { "kcal": 155, "carbs_g": 1.1, "sugars_g": 1.1, "added_sugars_g": 0, "protein_g": 13, "fat_g": 11, "fiber_g": 0, "salt_g": 0.4 },
+      "typical_portion_g": 60,
+      "portion_range_g": [45, 75],
+      "source": "NEVO"
+    },
+    "ham": {
+      "names": ["ham", "kookham", "achterham", "boterhamham"],
+      "category": "vleeswaren",
+      "per_100g": { "kcal": 107, "carbs_g": 1, "sugars_g": 0.5, "added_sugars_g": 0.5, "protein_g": 18, "fat_g": 3.5, "fiber_g": 0, "salt_g": 2.2 },
+      "typical_portion_g": 20,
+      "portion_range_g": [15, 30],
+      "source": "NEVO"
+    },
+    "kipfilet": {
+      "names": ["kipfilet", "kip", "chicken breast", "chicken"],
+      "category": "vleeswaren",
+      "per_100g": { "kcal": 110, "carbs_g": 0, "sugars_g": 0, "added_sugars_g": 0, "protein_g": 23, "fat_g": 1.5, "fiber_g": 0, "salt_g": 0.1 },
+      "typical_portion_g": 100,
+      "portion_range_g": [75, 150],
+      "source": "NEVO"
+    },
+    "salade_gemengd": {
+      "names": ["salade", "gemengde salade", "sla", "mixed salad", "groene salade"],
+      "category": "groente",
+      "per_100g": { "kcal": 15, "carbs_g": 2.5, "sugars_g": 1.5, "added_sugars_g": 0, "protein_g": 1.2, "fat_g": 0.2, "fiber_g": 1.5, "salt_g": 0 },
+      "typical_portion_g": 100,
+      "portion_range_g": [50, 200],
+      "source": "NEVO"
+    },
+    "tomaat": {
+      "names": ["tomaat", "tomaten", "cherry tomaat", "tomato"],
+      "category": "groente",
+      "per_100g": { "kcal": 18, "carbs_g": 3.9, "sugars_g": 2.6, "added_sugars_g": 0, "protein_g": 0.9, "fat_g": 0.2, "fiber_g": 1.2, "salt_g": 0 },
+      "typical_portion_g": 85,
+      "portion_range_g": [50, 150],
+      "source": "NEVO"
+    },
+    "komkommer": {
+      "names": ["komkommer", "cucumber"],
+      "category": "groente",
+      "per_100g": { "kcal": 12, "carbs_g": 2, "sugars_g": 1.7, "added_sugars_g": 0, "protein_g": 0.6, "fat_g": 0.1, "fiber_g": 0.5, "salt_g": 0 },
+      "typical_portion_g": 50,
+      "portion_range_g": [30, 100],
+      "source": "NEVO"
+    },
+    "dressing_vinaigrette": {
+      "names": ["dressing", "vinaigrette", "saladedressing"],
+      "category": "saus",
+      "per_100g": { "kcal": 200, "carbs_g": 10, "sugars_g": 8, "added_sugars_g": 6, "protein_g": 0.3, "fat_g": 17, "fiber_g": 0, "salt_g": 1.5 },
+      "typical_portion_g": 20,
+      "portion_range_g": [10, 40],
+      "source": "USDA",
+      "sugar_note": "Verborgen suiker in dressings"
+    },
+    "mayonaise": {
+      "names": ["mayonaise", "mayo", "mayonnaise"],
+      "category": "saus",
+      "per_100g": { "kcal": 680, "carbs_g": 1, "sugars_g": 0.8, "added_sugars_g": 0.5, "protein_g": 1, "fat_g": 75, "fiber_g": 0, "salt_g": 1.0 },
+      "typical_portion_g": 15,
+      "portion_range_g": [8, 30],
+      "source": "NEVO"
+    },
+    "ketchup": {
+      "names": ["ketchup", "tomatenketchup", "tomato ketchup"],
+      "category": "saus",
+      "per_100g": { "kcal": 110, "carbs_g": 27, "sugars_g": 24, "added_sugars_g": 20, "protein_g": 1.3, "fat_g": 0.1, "fiber_g": 0.3, "salt_g": 2.5 },
+      "typical_portion_g": 15,
+      "portion_range_g": [10, 30],
+      "source": "Open Food Facts",
+      "sugar_note": "Hoge toegevoegde suiker"
+    },
+    "hummus": {
+      "names": ["hummus", "houmous"],
+      "category": "hartig_beleg",
+      "per_100g": { "kcal": 166, "carbs_g": 14, "sugars_g": 0.4, "added_sugars_g": 0, "protein_g": 8, "fat_g": 10, "fiber_g": 6, "salt_g": 0.7 },
+      "typical_portion_g": 30,
+      "portion_range_g": [20, 50],
+      "source": "USDA"
+    },
+    "smoothie_fruit": {
+      "names": ["smoothie", "fruit smoothie", "fruitsmoothie"],
+      "category": "dranken",
+      "per_100g": { "kcal": 62, "carbs_g": 14, "sugars_g": 12, "added_sugars_g": 4, "protein_g": 0.8, "fat_g": 0.3, "fiber_g": 0.8, "salt_g": 0 },
+      "typical_portion_g": 250,
+      "portion_range_g": [200, 400],
+      "source": "Open Food Facts",
+      "sugar_note": "Mix van natuurlijke + soms toegevoegde suikers"
+    },
+    "croissant": {
+      "names": ["croissant", "roomboter croissant"],
+      "category": "gebak",
+      "per_100g": { "kcal": 406, "carbs_g": 46, "sugars_g": 10, "added_sugars_g": 8, "protein_g": 8, "fat_g": 21, "fiber_g": 2, "salt_g": 1.0 },
+      "typical_portion_g": 60,
+      "portion_range_g": [45, 80],
+      "source": "NEVO"
+    },
+    "wrap_tortilla": {
+      "names": ["wrap", "tortilla", "tortilla wrap"],
+      "category": "brood",
+      "per_100g": { "kcal": 310, "carbs_g": 52, "sugars_g": 3, "added_sugars_g": 2, "protein_g": 8, "fat_g": 8, "fiber_g": 2, "salt_g": 1.2 },
+      "typical_portion_g": 65,
+      "portion_range_g": [50, 80],
+      "source": "USDA"
+    },
+    "rijst_wit": {
+      "names": ["witte rijst", "rijst", "rice", "white rice"],
+      "category": "granen",
+      "per_100g": { "kcal": 130, "carbs_g": 28, "sugars_g": 0.1, "added_sugars_g": 0, "protein_g": 2.7, "fat_g": 0.3, "fiber_g": 0.4, "salt_g": 0 },
+      "typical_portion_g": 150,
+      "portion_range_g": [100, 250],
+      "source": "NEVO"
+    },
+    "pasta_gekookt": {
+      "names": ["pasta", "spaghetti", "penne", "macaroni", "noodles"],
+      "category": "granen",
+      "per_100g": { "kcal": 131, "carbs_g": 25, "sugars_g": 0.6, "added_sugars_g": 0, "protein_g": 5, "fat_g": 1.1, "fiber_g": 1.8, "salt_g": 0 },
+      "typical_portion_g": 180,
+      "portion_range_g": [120, 250],
+      "source": "NEVO"
+    },
+    "chocoladereep": {
+      "names": ["chocolade", "chocoladereep", "chocolate bar", "melkchocolade"],
+      "category": "snoep",
+      "per_100g": { "kcal": 535, "carbs_g": 60, "sugars_g": 55, "added_sugars_g": 50, "protein_g": 7, "fat_g": 30, "fiber_g": 2, "salt_g": 0.2 },
+      "typical_portion_g": 25,
+      "portion_range_g": [15, 50],
+      "source": "Open Food Facts",
+      "sugar_note": "Zeer hoog in toegevoegde suiker"
+    },
+    "koekje": {
+      "names": ["koekje", "biscuit", "cookie", "koek"],
+      "category": "snoep",
+      "per_100g": { "kcal": 480, "carbs_g": 62, "sugars_g": 30, "added_sugars_g": 28, "protein_g": 6, "fat_g": 23, "fiber_g": 2, "salt_g": 0.5 },
+      "typical_portion_g": 15,
+      "portion_range_g": [8, 25],
+      "source": "NEVO"
+    },
+    "suiker_schepje": {
+      "names": ["suiker", "witte suiker", "sugar", "kristalsuiker", "schepje suiker"],
+      "category": "toevoeging",
+      "per_100g": { "kcal": 400, "carbs_g": 100, "sugars_g": 100, "added_sugars_g": 100, "protein_g": 0, "fat_g": 0, "fiber_g": 0, "salt_g": 0 },
+      "typical_portion_g": 5,
+      "portion_range_g": [3, 10],
+      "source": "NEVO",
+      "sugar_note": "Puur toegevoegde suiker"
+    },
+    "honing": {
+      "names": ["honing", "honey"],
+      "category": "zoet_beleg",
+      "per_100g": { "kcal": 304, "carbs_g": 82, "sugars_g": 82, "added_sugars_g": 82, "protein_g": 0.3, "fat_g": 0, "fiber_g": 0, "salt_g": 0 },
+      "typical_portion_g": 10,
+      "portion_range_g": [5, 20],
+      "source": "NEVO",
+      "sugar_note": "Vrijwel puur suiker (classificatie als 'toegevoegd' is debatteerbaar)"
+    },
+    "nutella": {
+      "names": ["nutella", "chocopasta", "chocolate spread", "hazelnootpasta"],
+      "category": "zoet_beleg",
+      "per_100g": { "kcal": 539, "carbs_g": 58, "sugars_g": 56, "added_sugars_g": 54, "protein_g": 6, "fat_g": 30, "fiber_g": 3, "salt_g": 0.1 },
+      "typical_portion_g": 15,
+      "portion_range_g": [10, 25],
+      "source": "Open Food Facts",
+      "sugar_note": "Meeste ingredienten op gewicht is suiker"
+    },
+    "speculaas": {
+      "names": ["speculaas", "speculaasje", "speculoos"],
+      "category": "snoep",
+      "per_100g": { "kcal": 440, "carbs_g": 72, "sugars_g": 35, "added_sugars_g": 33, "protein_g": 5, "fat_g": 14, "fiber_g": 1.5, "salt_g": 0.3 },
+      "typical_portion_g": 10,
+      "portion_range_g": [8, 15],
+      "source": "NEVO"
+    },
+    "beschuit": {
+      "names": ["beschuit", "rusk", "beschuitje"],
+      "category": "brood",
+      "per_100g": { "kcal": 390, "carbs_g": 76, "sugars_g": 8, "added_sugars_g": 5, "protein_g": 10, "fat_g": 5, "fiber_g": 3, "salt_g": 1.0 },
+      "typical_portion_g": 10,
+      "portion_range_g": [8, 12],
+      "source": "NEVO"
+    },
+    "crackers": {
+      "names": ["cracker", "crackers", "rijstwafel", "rice cake"],
+      "category": "brood",
+      "per_100g": { "kcal": 380, "carbs_g": 78, "sugars_g": 2, "added_sugars_g": 1, "protein_g": 8, "fat_g": 3, "fiber_g": 3, "salt_g": 1.2 },
+      "typical_portion_g": 12,
+      "portion_range_g": [8, 20],
+      "source": "NEVO"
+    },
+    "avocado": {
+      "names": ["avocado"],
+      "category": "fruit",
+      "per_100g": { "kcal": 160, "carbs_g": 8.5, "sugars_g": 0.7, "added_sugars_g": 0, "protein_g": 2, "fat_g": 15, "fiber_g": 6.7, "salt_g": 0 },
+      "typical_portion_g": 75,
+      "portion_range_g": [50, 100],
+      "source": "USDA"
+    },
+    "zalm_gerookt": {
+      "names": ["gerookte zalm", "zalm", "smoked salmon", "salmon"],
+      "category": "vis",
+      "per_100g": { "kcal": 117, "carbs_g": 0, "sugars_g": 0, "added_sugars_g": 0, "protein_g": 18, "fat_g": 4.3, "fiber_g": 0, "salt_g": 2.0 },
+      "typical_portion_g": 30,
+      "portion_range_g": [20, 60],
+      "source": "NEVO"
+    },
+    "soep_tomaat": {
+      "names": ["tomatensoep", "soep", "tomato soup"],
+      "category": "soep",
+      "per_100g": { "kcal": 38, "carbs_g": 6, "sugars_g": 4, "added_sugars_g": 2, "protein_g": 1, "fat_g": 1, "fiber_g": 0.5, "salt_g": 0.8 },
+      "typical_portion_g": 250,
+      "portion_range_g": [200, 400],
+      "source": "NEVO",
+      "sugar_note": "Verborgen suiker in kant-en-klaar soep"
+    }
+  }
+}
